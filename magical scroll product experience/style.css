@@ -1,0 +1,1017 @@
+/* ==========================================================================
+   Cinematic Product Scroll Storytelling - Styling
+   ========================================================================== */
+
+/* Design System & Variables */
+:root {
+  --bg-dark-1: #030305;
+  --bg-dark-2: #09090F;
+  --text-primary: #F8FAFC;
+  --text-secondary: #94A3B8;
+  --text-muted: #475569;
+  
+  /* Cybernetic Accents */
+  --accent-cyan: #00f2fe;
+  --accent-cyan-glow: rgba(0, 242, 254, 0.35);
+  --accent-purple: #8B5CF6;
+  --accent-purple-glow: rgba(139, 92, 246, 0.35);
+  --accent-emerald: #10B981;
+  --accent-amber: #F59E0B;
+  
+  /* Global Animation Variables */
+  --transition-premium: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-snappy: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+  
+  /* Interactive 3D Model State Variables (Controlled by JS) */
+  --model-rot-x: 18deg;
+  --model-rot-y: 45deg;
+  --model-rot-z: 0deg;
+  --model-x: 0px;
+  --model-y: 0px;
+  --model-z: 0px;
+  --model-scale: 1;
+  
+  /* Component displacements on Fission */
+  --cap-top-y: -10px;
+  --cap-bottom-y: 10px;
+  --ring-horiz-disp: 0px;
+  --ring-vert-disp: 0px;
+  --strut-disp: 0px;
+}
+
+/* Custom Sleek Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-dark-1);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 242, 254, 0.2);
+}
+
+/* Base Configuration */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-dark-1);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  position: relative;
+}
+
+body::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at 50% 50%, var(--bg-dark-2) 0%, var(--bg-dark-1) 100%);
+  z-index: -3;
+  pointer-events: none;
+}
+
+/* Interactive Canvas Layer */
+#bg-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -2;
+  pointer-events: none;
+}
+
+/* Drifting Aurora Backdrop */
+.aurora-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  z-index: -2;
+  filter: blur(140px);
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.aurora-blob {
+  position: absolute;
+  border-radius: 50%;
+  mix-blend-mode: screen;
+}
+
+.aurora-1 {
+  top: -15%;
+  left: 20%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.25) 0%, rgba(139, 92, 246, 0.02) 70%, transparent 100%);
+  animation: drift-orb 28s infinite alternate ease-in-out;
+}
+
+.aurora-2 {
+  bottom: -15%;
+  right: 15%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(0, 242, 254, 0.25) 0%, rgba(0, 242, 254, 0.02) 70%, transparent 100%);
+  animation: drift-orb 22s infinite alternate-reverse ease-in-out;
+}
+
+@keyframes drift-orb {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-8%, 10%) scale(1.1); }
+  100% { transform: translate(10%, -6%) scale(0.9); }
+}
+
+/* Cinematic Light Beams */
+.light-beams {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  z-index: -2;
+  pointer-events: none;
+  opacity: 0.2;
+}
+
+.light-beam {
+  position: absolute;
+  top: -20%;
+  width: 1px;
+  height: 140%;
+  background: linear-gradient(to bottom, transparent, var(--accent-cyan-glow) 30%, var(--accent-purple-glow) 70%, transparent);
+  filter: blur(2px);
+}
+
+.beam-1 { left: 18%; transform: rotate(14deg); animation: sway-beam 16s infinite alternate ease-in-out; }
+.beam-2 { left: 48%; transform: rotate(-12deg); animation: sway-beam 24s infinite alternate-reverse ease-in-out; }
+.beam-3 { left: 78%; transform: rotate(15deg); animation: sway-beam 20s infinite alternate ease-in-out; }
+
+@keyframes sway-beam {
+  0% { transform: translateX(-40px) rotate(11deg); opacity: 0.15; }
+  100% { transform: translateX(40px) rotate(17deg); opacity: 0.55; }
+}
+
+/* ==========================================================================
+   FIXED VIEWPORT SYSTEM (Holds the 3D Vector Core Model)
+   ========================================================================== */
+.product-viewport {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 12; /* Float above background and details columns, but below CTA card */
+  pointer-events: none; /* Allows scrolling on content layers underneath */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.product-3d-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  perspective: 1400px;
+  transform-style: preserve-3d;
+}
+
+/* Main 3D Model Wrapper */
+.product-3d-model {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  transform-style: preserve-3d;
+  will-change: transform;
+  /* CSS Variables update coordinates smoothly via JavaScript requestAnimationFrame */
+  transform: 
+    translate3d(var(--model-x), var(--model-y), var(--model-z))
+    scale(var(--model-scale))
+    rotateX(var(--model-rot-x))
+    rotateY(var(--model-rot-y))
+    rotateZ(var(--model-rot-z));
+  transition: transform 0.12s ease-out; /* Adds a fluid micro-lag buffer */
+}
+
+/* Volumetric Neon Glow Backing behind model */
+.model-glow {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  width: 170px;
+  height: 170px;
+  background: radial-gradient(circle, var(--accent-cyan) 0%, var(--accent-purple) 60%, transparent 100%);
+  filter: blur(40px);
+  opacity: 0.15;
+  border-radius: 50%;
+  transform: translateZ(-80px);
+  pointer-events: none;
+  animation: glow-pulse 4s infinite alternate ease-in-out;
+}
+
+@keyframes glow-pulse {
+  0% { opacity: 0.12; filter: blur(35px) scale(0.95); }
+  100% { opacity: 0.22; filter: blur(45px) scale(1.05); }
+}
+
+/* --------------------------------------------------------------------------
+   3D Core Sub-elements
+   -------------------------------------------------------------------------- */
+
+/* 1. Singularity energy cell */
+.core-singularity {
+  position: absolute;
+  width: 70px;
+  height: 70px;
+  top: 65px;
+  left: 65px;
+  transform-style: preserve-3d;
+  transition: var(--transition-premium);
+}
+
+.energy-sphere {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle, #FFFFFF 10%, var(--accent-cyan) 50%, var(--accent-purple) 90%, transparent 100%);
+  filter: drop-shadow(0 0 16px var(--accent-cyan-glow));
+  animation: singularity-pulse 2.5s infinite alternate ease-in-out;
+}
+
+@keyframes singularity-pulse {
+  0% { transform: scale(0.92); opacity: 0.85; filter: drop-shadow(0 0 12px var(--accent-cyan-glow)); }
+  100% { transform: scale(1.06); opacity: 1; filter: drop-shadow(0 0 22px rgba(0, 242, 254, 0.7)); }
+}
+
+.energy-ring {
+  position: absolute;
+  top: -5px;
+  left: -5px;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(0, 242, 254, 0.6);
+  pointer-events: none;
+}
+
+.ring-x {
+  transform: rotateX(90deg);
+  animation: rot-energy-x 5s infinite linear;
+}
+
+.ring-y {
+  transform: rotateY(90deg);
+  animation: rot-energy-y 6s infinite linear;
+}
+
+@keyframes rot-energy-x {
+  0% { transform: rotateX(90deg) rotateZ(0deg); }
+  100% { transform: rotateX(90deg) rotateZ(360deg); }
+}
+
+@keyframes rot-energy-y {
+  0% { transform: rotateY(90deg) rotateZ(0deg); }
+  100% { transform: rotateY(90deg) rotateZ(-360deg); }
+}
+
+/* 2. Glass Casing Caps (Top and Bottom) */
+.core-casing {
+  position: absolute;
+  width: 90px;
+  height: 40px;
+  left: 55px;
+  transform-style: preserve-3d;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s;
+}
+
+.cap-top {
+  top: 15px;
+  transform: translateY(var(--cap-top-y, 0px));
+}
+
+.cap-bottom {
+  bottom: 15px;
+  transform: translateY(var(--cap-bottom-y, 0px));
+}
+
+/* Inner Cap faces build 3D cylinders using translations */
+.cap-face {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.01));
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  transition: border-color 0.3s, background-color 0.3s;
+}
+
+.cap-lid, .cap-base {
+  height: 90px;
+  border-radius: 50%;
+  transform: rotateX(90deg) translateZ(20px);
+  background: radial-gradient(circle, rgba(255,255,255,0.06), rgba(255,255,255,0.01));
+}
+
+.cap-base {
+  transform: rotateX(90deg) translateZ(-20px);
+}
+
+/* Cap walls split along rotational subdivisions */
+.cap-wall {
+  border-radius: 4px;
+}
+
+.cap-w1 { transform: rotateY(0deg) translateZ(45px); }
+.cap-w2 { transform: rotateY(90deg) translateZ(45px); }
+.cap-w3 { transform: rotateY(180deg) translateZ(45px); }
+.cap-w4 { transform: rotateY(270deg) translateZ(45px); }
+
+/* Cap Highlight styles on hover features */
+.isolate-caps .cap-face {
+  border-color: rgba(139, 92, 246, 0.45);
+  background: rgba(139, 92, 246, 0.05);
+}
+
+/* 3. Outer orbiting glass rings */
+.outer-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 3.5px solid rgba(255, 255, 255, 0.06);
+  transform-style: preserve-3d;
+  background: radial-gradient(circle, transparent 70%, rgba(255,255,255,0.01) 100%);
+  box-shadow: inset 0 0 15px rgba(255,255,255,0.02);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s;
+}
+
+.ring-horizontal {
+  width: 260px;
+  height: 260px;
+  top: -30px;
+  left: -30px;
+  /* Horizontal orbit rotates along horizontal yaw axis */
+  transform: rotateX(90deg) translateZ(var(--ring-horiz-disp, 0px));
+}
+
+.ring-vertical {
+  width: 236px;
+  height: 236px;
+  top: -18px;
+  left: -18px;
+  /* Vertical orbit rotates along pitch axis */
+  transform: rotateY(90deg) rotateX(25deg) translateZ(var(--ring-vert-disp, 0px));
+}
+
+.ring-plate {
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  width: calc(100% + 8px);
+  height: calc(100% + 8px);
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+/* Brackets attached to outer ring plates */
+.ring-bracket {
+  position: absolute;
+  width: 14px;
+  height: 18px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  top: 50%;
+  transform: translateY(-50%) translateZ(4px);
+}
+
+.b-1 { left: -7px; }
+.b-2 { right: -7px; }
+
+/* Highlight casing components on hover isolations */
+.isolate-ring-horiz .ring-horizontal {
+  border-color: var(--accent-cyan);
+  box-shadow: 0 0 16px rgba(0, 242, 254, 0.15), inset 0 0 16px rgba(0, 242, 254, 0.05);
+}
+
+.isolate-ring-vert .ring-vertical {
+  border-color: var(--accent-cyan);
+  box-shadow: 0 0 16px rgba(0, 242, 254, 0.15), inset 0 0 16px rgba(0, 242, 254, 0.05);
+}
+
+.isolate-singularity .energy-sphere {
+  filter: drop-shadow(0 0 35px rgba(0, 242, 254, 0.9));
+  transform: scale(1.12);
+}
+
+/* 4. Magnetic struts (connect inner casing to outer walls) */
+.magnetic-struts {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+.strut {
+  position: absolute;
+  width: 4px;
+  height: 48px;
+  background: linear-gradient(to bottom, var(--accent-cyan) 30%, var(--accent-purple) 100%);
+  top: 76px;
+  left: 98px;
+  opacity: 0.35;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s;
+}
+
+.strut-left { transform: rotateY(-90deg) translateZ(calc(80px + var(--strut-disp, 0px))); }
+.strut-right { transform: rotateY(90deg) translateZ(calc(80px + var(--strut-disp, 0px))); }
+.strut-front { transform: rotateY(0deg) translateZ(calc(80px + var(--strut-disp, 0px))); }
+.strut-back { transform: rotateY(180deg) translateZ(calc(80px + var(--strut-disp, 0px))); }
+
+/* ==========================================================================
+   HUD Vector Connector Overlay
+   ========================================================================== */
+.hud-vector-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.hud-vector-active {
+  opacity: 1;
+}
+
+.hud-path {
+  stroke-dasharray: 600;
+  stroke-dashoffset: 600;
+  transition: stroke-dashoffset 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hud-vector-active .hud-path {
+  stroke-dashoffset: 0;
+}
+
+.hud-dot {
+  opacity: 0;
+  transform: scale(0.5);
+  transform-origin: center;
+  transition: opacity 0.3s ease 0.8s, transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.8s;
+}
+
+.hud-vector-active .hud-dot {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* ==========================================================================
+   SCROLLABLE PRESENTATION LAYOUT
+   ========================================================================== */
+.scroll-container {
+  position: relative;
+  width: 100%;
+  z-index: 10;
+}
+
+.scroll-section {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  /* Make structural section boundaries click-through so user registers hover triggers */
+  pointer-events: none; 
+}
+
+.section-content {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 24px;
+  pointer-events: auto; /* Re-enable pointer events for buttons/cards */
+}
+
+/* Helper flex layout structures */
+.text-center { text-align: center; }
+.flex-end { display: flex; justify-content: flex-end; }
+.flex-center { display: flex; justify-content: center; align-items: center; }
+.flex-start-align { display: flex; justify-content: flex-start; align-items: center; width: 100%; }
+.flex-center-bottom { display: flex; justify-content: center; align-items: flex-end; width: 100%; min-height: 80vh; padding-bottom: 30px; }
+.hero-column { max-width: 520px; text-align: left; }
+.fission-column { max-width: 520px; text-align: left; }
+
+.split-layout {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+/* Section 1: Hero visual elements */
+.tech-tag {
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--accent-cyan);
+  text-transform: uppercase;
+  margin-bottom: 14px;
+  text-shadow: 0 0 8px var(--accent-cyan-glow);
+}
+
+.brand-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 6rem;
+  font-weight: 900;
+  letter-spacing: -2px;
+  background: linear-gradient(135deg, #FFFFFF 30%, #94A3B8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  line-height: 1;
+  margin-bottom: 20px;
+}
+
+.brand-subtitle {
+  color: var(--text-secondary);
+  font-size: 1.15rem;
+  font-weight: 300;
+  max-width: 600px;
+  margin: 0 auto 40px;
+  line-height: 1.6;
+}
+
+.scroll-badge {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  opacity: 0.7;
+}
+
+.mouse-icon {
+  width: 24px;
+  height: 38px;
+  border-radius: 12px;
+  border: 1.5px solid var(--text-secondary);
+  display: flex;
+  justify-content: center;
+  padding-top: 6px;
+}
+
+.wheel {
+  width: 3px;
+  height: 8px;
+  border-radius: 2px;
+  background-color: var(--accent-cyan);
+  animation: scroll-wheel 1.6s infinite ease-in-out;
+}
+
+@keyframes scroll-wheel {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(8px); opacity: 0; }
+}
+
+.scroll-text {
+  font-size: 0.72rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+/* Page entrance animations */
+.animate-onload {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fade-up-in 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fade-up-in {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* Section 2: Features Column layout */
+.features-column {
+  width: 100%;
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  position: relative;
+  z-index: 8;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.section-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 2.2rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  margin-bottom: 8px;
+}
+
+.section-tagline {
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+  line-height: 1.5;
+  margin-bottom: 10px;
+  font-weight: 300;
+}
+
+/* Glassmorphic Feature Cards */
+.feature-card {
+  position: relative;
+  background: rgba(15, 15, 25, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  padding: 24px;
+  display: flex;
+  gap: 20px;
+  cursor: pointer;
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: var(--transition-premium);
+}
+
+.card-glow-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle 120px at var(--card-mx, 0px) var(--card-my, 0px), rgba(0, 242, 254, 0.05) 0%, transparent 80%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.feature-card:hover .card-glow-overlay {
+  opacity: 1;
+}
+
+.card-num {
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  padding-right: 18px;
+  display: flex;
+  align-items: center;
+}
+
+.card-info h3 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+  transition: var(--transition-snappy);
+}
+
+.card-info p {
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  line-height: 1.45;
+  font-weight: 300;
+}
+
+.feature-card:hover {
+  border-color: rgba(0, 242, 254, 0.2);
+  background: rgba(15, 15, 25, 0.55);
+  transform: translateX(-6px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2), 0 0 15px rgba(0, 242, 254, 0.03);
+}
+
+.feature-card:hover .card-info h3 {
+  color: var(--accent-cyan);
+}
+
+/* Active isolating class (synchronized via JS hover states) */
+.feature-card.isolated-active {
+  border-color: rgba(0, 242, 254, 0.3);
+  background: rgba(15, 15, 25, 0.6);
+  transform: translateX(-8px);
+}
+
+.feature-card.isolated-active .card-info h3 {
+  color: var(--accent-cyan);
+  text-shadow: 0 0 8px var(--accent-cyan-glow);
+}
+
+/* Section 3: Spec columns layout */
+.spec-column {
+  width: 100%;
+  max-width: 320px;
+  display: flex;
+  flex-direction: column;
+}
+
+.left-align { align-items: flex-start; }
+.right-align { align-items: flex-end; }
+
+/* Frosted glass details sheets */
+.spec-card {
+  width: 100%;
+  background: rgba(10, 10, 15, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 24px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+  opacity: 0;
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.8s;
+}
+
+/* Animate spec sheets into view via JS classes */
+.left-card { transform: translateX(-40px); }
+.right-card { transform: translateX(40px); }
+
+.spec-card.specs-visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.spec-card h4 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: var(--text-secondary);
+  margin-bottom: 14px;
+}
+
+.spec-divider {
+  height: 1px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.08), transparent);
+  margin-bottom: 18px;
+}
+
+.spec-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.82rem;
+  margin-bottom: 14px;
+}
+
+.spec-row span {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.spec-row strong {
+  font-family: 'Outfit', sans-serif;
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.spec-notes {
+  margin-top: 18px;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+  font-style: italic;
+}
+
+/* Section 4: Split / Fission details */
+.warning-tag {
+  color: var(--accent-amber);
+  text-shadow: 0 0 8px rgba(245, 158, 11, 0.35);
+}
+
+.reveal-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 3.5rem;
+  font-weight: 800;
+  letter-spacing: -1px;
+  margin-bottom: 18px;
+}
+
+.reveal-desc {
+  color: var(--text-secondary);
+  font-size: 1rem;
+  line-height: 1.6;
+  max-width: 620px;
+  margin: 0 auto;
+  font-weight: 300;
+}
+
+/* Section 5: Reassembly & Final CTA */
+.cta-glass-card {
+  width: 100%;
+  max-width: 580px;
+  background: rgba(10, 10, 15, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 24px;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  padding: 40px;
+  box-shadow: 
+    0 30px 60px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  text-align: center;
+  position: relative;
+  z-index: 15; /* Standout layer in front of model */
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cta-header {
+  margin-bottom: 20px;
+}
+
+.cta-status {
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: var(--accent-emerald);
+  display: inline-block;
+  margin-bottom: 10px;
+}
+
+.cta-header h2 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 2.2rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: var(--text-primary);
+}
+
+.cta-desc {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.55;
+  margin-bottom: 35px;
+  font-weight: 300;
+}
+
+.cta-button-row {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 30px;
+}
+
+/* Primary and secondary button classes */
+.btn {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  padding: 0 24px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: var(--transition-snappy);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent-cyan) 0%, var(--accent-purple) 100%);
+  border: none;
+  color: #FFFFFF;
+  box-shadow: 0 6px 20px rgba(0, 242, 254, 0.2);
+}
+
+.btn-arrow {
+  margin-left: 8px;
+  transform: translateX(0);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-primary:hover {
+  box-shadow: 0 10px 25px rgba(0, 242, 254, 0.35);
+  transform: translateY(-2px);
+}
+
+.btn-primary:hover .btn-arrow {
+  transform: translateX(4px);
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  color: var(--text-primary);
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.12);
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.cta-footer {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  font-weight: 500;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  padding-top: 20px;
+}
+
+/* System Footer */
+.system-footer {
+  width: 100%;
+  max-width: 1200px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  z-index: 20;
+}
+
+/* ==========================================================================
+   Responsive Configurations
+   ========================================================================== */
+@media (max-width: 900px) {
+  .product-viewport {
+    opacity: 0.45; /* Fade out model slightly so text overlay is readable */
+  }
+  
+  .brand-title {
+    font-size: 4rem;
+  }
+  
+  .split-layout {
+    flex-direction: column;
+    gap: 30px;
+  }
+  
+  .spec-column {
+    max-width: 100%;
+  }
+  
+  .spec-card {
+    transform: translateY(20px);
+  }
+  
+  .spec-card.specs-visible {
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 480px) {
+  .brand-title {
+    font-size: 2.8rem;
+  }
+  
+  .section-title {
+    font-size: 1.7rem;
+  }
+  
+  .reveal-title {
+    font-size: 2.2rem;
+  }
+  
+  .cta-glass-card {
+    padding: 24px;
+  }
+  
+  .cta-button-row {
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  .system-footer {
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+  }
+}

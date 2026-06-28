@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aether-9 | The Quantum Fusion Core</title>
+  <!-- Google Fonts: Outfit (headings) and Inter (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Canvas for interactive background particles -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- Aurora effect background blobs -->
+  <div class="aurora-container">
+    <div class="aurora-blob aurora-1"></div>
+    <div class="aurora-blob aurora-2"></div>
+  </div>
+
+  <!-- FIXED VIEWPORT OVERLAY (Where the 3D model floats) -->
+  <div class="product-viewport">
+    <div class="product-3d-stage">
+      <div class="product-3d-model" id="product-model">
+        
+        <!-- Volumetric glow halo behind elements -->
+        <div class="model-glow" id="model-glow"></div>
+
+        <!-- 1. Central singularity core -->
+        <div class="core-singularity" id="part-singularity">
+          <div class="energy-sphere"></div>
+          <div class="energy-ring ring-x"></div>
+          <div class="energy-ring ring-y"></div>
+        </div>
+
+        <!-- 2. Inner Power Cell Top Cap -->
+        <div class="core-casing cap-top" id="part-cap-top">
+          <div class="cap-face cap-lid"></div>
+          <div class="cap-face cap-wall cap-w1"></div>
+          <div class="cap-face cap-wall cap-w2"></div>
+          <div class="cap-face cap-wall cap-w3"></div>
+          <div class="cap-face cap-wall cap-w4"></div>
+        </div>
+
+        <!-- 3. Inner Power Cell Bottom Cap -->
+        <div class="core-casing cap-bottom" id="part-cap-bottom">
+          <div class="cap-face cap-base"></div>
+          <div class="cap-face cap-wall cap-w1"></div>
+          <div class="cap-face cap-wall cap-w2"></div>
+          <div class="cap-face cap-wall cap-w3"></div>
+          <div class="cap-face cap-wall cap-w4"></div>
+        </div>
+
+        <!-- 4. Outer Casing Ring 1 (Yaw Axis) -->
+        <div class="outer-ring ring-horizontal" id="part-ring-horiz">
+          <div class="ring-plate"></div>
+          <div class="ring-edge edge-1"></div>
+          <div class="ring-edge edge-2"></div>
+          <!-- Corner brackets on outer ring -->
+          <div class="ring-bracket b-1"></div>
+          <div class="ring-bracket b-2"></div>
+        </div>
+
+        <!-- 5. Outer Casing Ring 2 (Roll Axis) -->
+        <div class="outer-ring ring-vertical" id="part-ring-vert">
+          <div class="ring-plate"></div>
+          <div class="ring-edge edge-1"></div>
+          <div class="ring-edge edge-2"></div>
+          <!-- Corner brackets on outer ring -->
+          <div class="ring-bracket b-1"></div>
+          <div class="ring-bracket b-2"></div>
+        </div>
+
+        <!-- 6. Magnetic Struts -->
+        <div class="magnetic-struts" id="part-struts">
+          <div class="strut strut-left"></div>
+          <div class="strut strut-right"></div>
+          <div class="strut strut-front"></div>
+          <div class="strut strut-back"></div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- HUD Vector Connector Overlay (Draws lines linking product parts to spec cards in Section 3) -->
+    <svg class="hud-vector-svg" id="hud-vectors" viewBox="0 0 1000 1000" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="line-grad-cyan" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#00f2fe" stop-opacity="0.8" />
+          <stop offset="100%" stop-color="#00f2fe" stop-opacity="0.1" />
+        </linearGradient>
+        <linearGradient id="line-grad-purple" x1="100%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.8" />
+          <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0.1" />
+        </linearGradient>
+      </defs>
+      <!-- Connection line Left Cap -->
+      <path class="hud-path" id="path-left" d="M 500 350 L 320 350 L 220 400" stroke="url(#line-grad-cyan)" stroke-width="1.5" fill="none" />
+      <circle class="hud-dot" id="dot-left" cx="500" cy="350" r="3" fill="#00f2fe" />
+      
+      <!-- Connection line Right Cap -->
+      <path class="hud-path" id="path-right" d="M 500 650 L 680 650 L 780 600" stroke="url(#line-grad-purple)" stroke-width="1.5" fill="none" />
+      <circle class="hud-dot" id="dot-right" cx="500" cy="650" r="3" fill="#8B5CF6" />
+    </svg>
+  </div>
+
+  <!-- SCROLLABLE PAGE CONTAINER -->
+  <div class="scroll-container">
+    
+    <!-- SECTION 1: HERO CONTAINER -->
+    <section class="scroll-section" id="sec-hero">
+      <div class="section-content flex-start-align animate-onload">
+        <div class="hero-column">
+          <h2 class="tech-tag">QUANTUM COMPUTING INITIATIVE</h2>
+          <h1 class="brand-title">AETHER-9</h1>
+          <p class="brand-subtitle">The first localized anti-gravitational fusion core array.</p>
+          <div class="scroll-badge">
+            <span class="mouse-icon"><span class="wheel"></span></span>
+            <span class="scroll-text">Scroll to Initialize</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: ROTATE & FEATURE COLUMNS -->
+    <section class="scroll-section" id="sec-features">
+      <div class="section-content flex-end">
+        <div class="features-column">
+          <h2 class="section-title">SYSTEM ARCHITECTURE</h2>
+          <p class="section-tagline">Hover over any structural system below to isolate coordinates and highlight its placement on the core core casing.</p>
+          
+          <!-- Interactive Highlight Cards -->
+          <div class="feature-card" data-target="ring-horiz">
+            <div class="card-glow-overlay"></div>
+            <div class="card-num">A01</div>
+            <div class="card-info">
+              <h3>Horizontal Ring Casing</h3>
+              <p>Volumetric light-weight vector frame aligned to yaw rotation axes, balancing magnetic field displacement limits.</p>
+            </div>
+          </div>
+
+          <div class="feature-card" data-target="ring-vert">
+            <div class="card-glow-overlay"></div>
+            <div class="card-num">A02</div>
+            <div class="card-info">
+              <h3>Vertical Anti-Grav Struts</h3>
+              <p>Revolving stabilizer framework that dampens physical torque anomalies caused by spatial warp folding.</p>
+            </div>
+          </div>
+
+          <div class="feature-card" data-target="singularity">
+            <div class="card-glow-overlay"></div>
+            <div class="card-num">A03</div>
+            <div class="card-info">
+              <h3>Singularity Power Core</h3>
+              <p>Pulsing quantum fusion micro-cell, generating a stable localized black hole lattice for high-capacity power.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: ZOOM SPEC SHEETS -->
+    <section class="scroll-section" id="sec-specs">
+      <div class="section-content split-layout">
+        
+        <!-- Left Spec Sheet -->
+        <div class="spec-column left-align">
+          <div class="spec-card left-card" id="card-spec-left">
+            <h4>UPPER SHIELD MATRICES</h4>
+            <div class="spec-divider"></div>
+            <div class="spec-row">
+              <span>THERMAL DEFLECT</span>
+              <strong>15,000 K</strong>
+            </div>
+            <div class="spec-row">
+              <span>ACCENT TORQUE</span>
+              <strong>0.004 rad/s</strong>
+            </div>
+            <div class="spec-row">
+              <span>POLAR ROTOR</span>
+              <strong>8,400 RPM</strong>
+            </div>
+            <p class="spec-notes">Upper core shield locks power nodes from electromagnetic interference.</p>
+          </div>
+        </div>
+
+        <!-- Right Spec Sheet -->
+        <div class="spec-column right-align">
+          <div class="spec-card right-card" id="card-spec-right">
+            <h4>LOWER INDUCTOR STACKS</h4>
+            <div class="spec-divider"></div>
+            <div class="spec-row">
+              <span>CELL FEED RATE</span>
+              <strong>14.2 g/hr</strong>
+            </div>
+            <div class="spec-row">
+              <span>GRID FREQUENCY</span>
+              <strong>482.4 GHz</strong>
+            </div>
+            <div class="spec-row">
+              <span>LATTICE SYNC</span>
+              <strong>99.982%</strong>
+            </div>
+            <p class="spec-notes">Lower arrays channel structural plasma streams safely to secondary grids.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 4: SPLIT / FISSION OPERATION -->
+    <section class="scroll-section" id="sec-fission">
+      <div class="section-content flex-start-align">
+        <div class="fission-column">
+          <h2 class="tech-tag warning-tag">FISSION MATRIX INITIATED</h2>
+          <h2 class="reveal-title">Structural Separation</h2>
+          <p class="reveal-desc">
+            At peak output, the outer stabilization rings expand outwards while the cylinder caps translate along polar axes. This fully exposes the inner singularity core, allowing absolute power dissipation across the mesh.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: REASSEMBLY & FINAL CTA -->
+    <section class="scroll-section" id="sec-cta">
+      <div class="section-content flex-center-bottom">
+        <div class="cta-glass-card">
+          <div class="cta-header">
+            <span class="cta-status">QUANTUM LINK READY</span>
+            <h2>Initialize Node Integration</h2>
+          </div>
+          <p class="cta-desc">
+            Connect the Aether-9 Quantum Core module directly to your localized virtual array. Initialize sync sequences to balance computing grids.
+          </p>
+          
+          <div class="cta-button-row">
+            <button class="btn btn-primary" id="btn-initialize">
+              <span class="btn-text">Sync Core Module</span>
+              <svg class="btn-arrow" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12,5 19,12 12,19"></polyline>
+              </svg>
+            </button>
+            <button class="btn btn-secondary">System Specs</button>
+          </div>
+
+          <div class="cta-footer">
+            <span>Core Hash: #A9-FF82910</span>
+            <span>Module Version: V3.01</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,829 @@
+/* ==========================================================================
+   Cinematic Floating 3D Island - Styling
+   ========================================================================== */
+
+/* Design System & Variables */
+:root {
+  --text-primary: #F8FAFC;
+  --text-secondary: #94A3B8;
+  --text-muted: #475569;
+
+  /* Theme Accents (Shift dynamically in day/night cycles) */
+  --accent-cyan: #00f2fe;
+  --accent-cyan-glow: rgba(0, 242, 254, 0.4);
+  --accent-purple: #8B5CF6;
+  --accent-purple-glow: rgba(139, 92, 246, 0.4);
+  --accent-amber: #F59E0B;
+  --accent-emerald: #10B981;
+
+  /* Floating animation durations */
+  --transition-premium: all 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-snappy: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+
+  /* Sky Gradient colors (Set in JS theme cycles) */
+  --sky-color-1: #020205;
+  --sky-color-2: #070710;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--sky-color-1);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 242, 254, 0.2);
+}
+
+/* Reset and Config */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  color: var(--text-primary);
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  position: relative;
+  background-color: #020204;
+}
+
+/* Stars Background Canvas */
+#stars-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Sky Dome Color Overlay */
+.sky-dome {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+  /* CSS Variables handled dynamically in JS theme loop */
+  background: linear-gradient(135deg, var(--sky-color-1) 0%, var(--sky-color-2) 100%);
+  transition: background 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   HUD PANEL OVERLAYS
+   ========================================================================== */
+.hud-frame {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+  pointer-events: none; /* click pass-through */
+}
+
+.hud-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 24px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+  background: linear-gradient(to bottom, rgba(2, 2, 4, 0.6), transparent);
+  pointer-events: auto;
+}
+
+.hud-branding {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.hud-logo-icon {
+  width: 12px;
+  height: 12px;
+  background-color: var(--accent-cyan);
+  box-shadow: 0 0 8px var(--accent-cyan);
+  clip-path: polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%);
+  animation: logo-drift 4s infinite alternate ease-in-out;
+}
+
+@keyframes logo-drift {
+  0% { transform: translateY(-2px) rotate(0); }
+  100% { transform: translateY(2px) rotate(360deg); }
+}
+
+.hud-branding h1 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.hud-time-widget {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  letter-spacing: 0.8px;
+}
+
+.hud-cycle-icon {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--accent-cyan);
+  box-shadow: 0 0 6px var(--accent-cyan);
+  animation: pulse-hud 2s infinite;
+}
+
+@keyframes pulse-hud {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+.hud-divider {
+  color: var(--text-muted);
+}
+
+/* Nav Prompt */
+.hud-prompt {
+  position: absolute;
+  bottom: 120px;
+  left: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.prompt-item {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.key-tag {
+  font-family: monospace;
+  font-size: 0.58rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 2px 6px;
+  border-radius: 4px;
+  color: var(--accent-cyan);
+}
+
+/* Bottom footer controls */
+.hud-bottom {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 24px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid rgba(255, 255, 255, 0.03);
+  background: linear-gradient(to top, rgba(2, 2, 4, 0.6), transparent);
+  pointer-events: auto;
+}
+
+.control-row {
+  display: flex;
+  gap: 12px;
+}
+
+.hud-btn {
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  padding: 8px 18px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: var(--transition-snappy);
+}
+
+.hud-btn:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: var(--text-primary);
+  transform: translateY(-1px);
+}
+
+.hud-signature {
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   INTERACTIVE 3D CHAMBER STAGE
+   ========================================================================== */
+.command-stage, .island-stage {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  perspective: 1200px;
+}
+
+/* 3D Chamber room container */
+.island-chamber {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transform-style: preserve-3d;
+  will-change: transform;
+  /* Updated in JS */
+  transform: rotateX(var(--chamber-rot-x, 15deg)) rotateY(var(--chamber-rot-y, 0deg)) translateZ(var(--chamber-z, 0px));
+  transition: transform 0.12s ease-out;
+}
+
+/* --------------------------------------------------------------------------
+   Floating Moon (Deep background)
+   -------------------------------------------------------------------------- */
+.bg-moon {
+  position: absolute;
+  width: 160px;
+  height: 160px;
+  transform-style: preserve-3d;
+  /* Set way back on Z coordinate plane */
+  transform: translate3d(240px, -220px, -700px);
+  pointer-events: none;
+}
+
+.moon-body {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #FFFFFF 0%, #D1D5DB 30%, #4B5563 80%, #1F2937 100%);
+  box-shadow: 0 0 40px rgba(255, 255, 255, 0.15);
+}
+
+.moon-glow {
+  position: absolute;
+  top: -10px;
+  left: -10px;
+  width: calc(100% + 20px);
+  height: calc(100% + 20px);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 70%);
+  filter: blur(15px);
+}
+
+/* --------------------------------------------------------------------------
+   Orbiting Clouds
+   -------------------------------------------------------------------------- */
+.cloud-group {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+.cloud {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border-radius: 40px;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.cloud-1 {
+  width: 150px;
+  height: 35px;
+  transform: translate3d(-250px, -60px, 150px) rotateX(90deg);
+}
+
+.cloud-2 {
+  width: 180px;
+  height: 40px;
+  transform: translate3d(220px, 40px, -200px) rotateX(90deg);
+}
+
+.cloud-3 {
+  width: 120px;
+  height: 30px;
+  transform: translate3d(-100px, 120px, -300px) rotateX(90deg);
+}
+
+/* --------------------------------------------------------------------------
+   Main Floating Island Rock Model
+   -------------------------------------------------------------------------- */
+.floating-island {
+  position: relative;
+  width: 320px;
+  height: 320px;
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform 0.4s ease-out, filter 0.6s, opacity 0.6s;
+  animation: island-bob 8s infinite alternate ease-in-out;
+}
+
+@keyframes island-bob {
+  0% { transform: translateY(-8px); }
+  100% { transform: translateY(8px); }
+}
+
+/* Grass Deck circular plate */
+.island-deck {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  /* Rotated horizontally representing a solid floor */
+  transform: rotateX(90deg) translateZ(0px);
+  transform-style: preserve-3d;
+}
+
+.grass-surface {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle, #10B981 0%, #059669 45%, #047857 75%, #064E3B 100%);
+  border: 2px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 0 25px rgba(0,0,0,0.4);
+}
+
+.inner-lake {
+  position: absolute;
+  width: 110px;
+  height: 110px;
+  top: 40px;
+  left: 45px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--accent-cyan) 0%, rgba(0, 242, 254, 0.4) 60%, transparent 100%);
+  box-shadow: inset 0 0 15px rgba(0, 242, 254, 0.2);
+  border: 1px solid rgba(0, 242, 254, 0.15);
+}
+
+/* Intersecting vertical rock triangles forming island base cone */
+.island-rocks {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+.rock-plane {
+  position: absolute;
+  top: 160px; /* aligns to deck center height */
+  left: 0;
+  width: 0;
+  height: 0;
+  border-left: 160px solid transparent;
+  border-right: 160px solid transparent;
+  border-top: 240px solid rgba(17, 20, 32, 0.7);
+  transform-origin: top center;
+  backdrop-filter: blur(3px);
+}
+
+/* Rotate planes on Y at 60deg subdivisions with 3D slope angle rotateX */
+.r-1 { transform: rotateY(0deg) rotateX(15deg); border-top-color: rgba(20, 24, 38, 0.75); }
+.r-2 { transform: rotateY(60deg) rotateX(15deg); border-top-color: rgba(16, 19, 32, 0.7); }
+.r-3 { transform: rotateY(120deg) rotateX(15deg); border-top-color: rgba(22, 26, 40, 0.75); }
+.r-4 { transform: rotateY(180deg) rotateX(15deg); border-top-color: rgba(14, 17, 28, 0.7); }
+.r-5 { transform: rotateY(240deg) rotateX(15deg); border-top-color: rgba(20, 24, 38, 0.75); }
+.r-6 { transform: rotateY(300deg) rotateX(15deg); border-top-color: rgba(16, 19, 32, 0.7); }
+
+/* --------------------------------------------------------------------------
+   Waterfall (temple lake edge to void)
+   -------------------------------------------------------------------------- */
+.waterfall-casing {
+  position: absolute;
+  top: 105px;
+  left: 95px;
+  width: 24px;
+  height: 300px;
+  transform-style: preserve-3d;
+  /* Rotated and translated to edge coordinates */
+  transform: translate3d(0, 0, 1px);
+}
+
+.water-stream {
+  position: absolute;
+  width: 100%;
+  height: 180px;
+  background: linear-gradient(to bottom, rgba(0, 242, 254, 0.75) 0%, rgba(139, 92, 246, 0.15) 100%);
+  border-radius: 4px;
+  filter: drop-shadow(0 0 8px var(--accent-cyan-glow));
+}
+
+.water-drop {
+  position: absolute;
+  width: 3px;
+  height: 25px;
+  background: #FFF;
+  opacity: 0.8;
+  border-radius: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  will-change: transform;
+}
+
+.drop-1 { top: 0; animation: water-fall 1.2s infinite linear; }
+.drop-2 { top: 40px; animation: water-fall 1.5s infinite linear 0.4s; }
+.drop-3 { top: 80px; animation: water-fall 1.3s infinite linear 0.8s; }
+
+@keyframes water-fall {
+  0% { transform: translate3d(-50%, -40px, 2px) scaleY(0.7); opacity: 0.9; }
+  80% { opacity: 0.6; }
+  100% { transform: translate3d(-50%, 180px, 2px) scaleY(1.1); opacity: 0; }
+}
+
+.water-mist {
+  position: absolute;
+  top: 165px;
+  left: -8px;
+  width: 40px;
+  height: 30px;
+  background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 70%);
+  filter: blur(12px);
+  opacity: 0.5;
+  animation: mist-drift 3s infinite alternate ease-in-out;
+}
+
+@keyframes mist-drift {
+  0% { transform: scale(0.9) translateY(0); opacity: 0.4; }
+  100% { transform: scale(1.1) translateY(4px); opacity: 0.6; }
+}
+
+/* --------------------------------------------------------------------------
+   Buildings (Miniature 3D constructs positioned on meadow deck)
+   -------------------------------------------------------------------------- */
+.building {
+  position: absolute;
+  transform-style: preserve-3d;
+  cursor: pointer;
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.building:hover {
+  transform: scale3d(1.15, 1.15, 1.15);
+}
+
+/* Blurring unselected structures during focused breakouts */
+.has-focused-building .building:not(.focused-bld) {
+  opacity: 0.2;
+  filter: blur(4px);
+}
+
+.glow-node {
+  position: absolute;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--accent-cyan-glow) 0%, transparent 70%);
+  filter: blur(5px);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateZ(4px);
+  transition: opacity 0.3s;
+}
+
+.building:hover .glow-node {
+  opacity: 1;
+}
+
+/* 1. Observatory */
+.observatory {
+  top: 55px;
+  left: 65px;
+  width: 50px;
+  height: 50px;
+  transform: translate3d(0px, 0px, 4px);
+}
+
+.observatory-wall {
+  position: absolute;
+  width: 26px;
+  height: 30px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(3px);
+  top: 10px;
+}
+
+.wall-front { transform: translate3d(12px, 0, 13px); }
+.wall-left { transform: rotateY(-90deg) translate3d(0, 0, 0px); }
+.wall-right { transform: rotateY(90deg) translate3d(0, 0, 26px); }
+
+.observatory-dome {
+  position: absolute;
+  width: 32px;
+  height: 20px;
+  top: -10px;
+  left: 9px;
+  border-radius: 16px 16px 0 0;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.08), rgba(0, 242, 254, 0.04));
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  transform-style: preserve-3d;
+}
+
+.dome-lens {
+  position: absolute;
+  width: 4px;
+  height: 16px;
+  background: var(--accent-cyan);
+  box-shadow: 0 0 8px var(--accent-cyan);
+  left: 14px;
+  top: -4px;
+  transform: rotateX(-35deg) translateZ(5px);
+}
+
+/* 2. Water Temple */
+.temple {
+  top: 190px;
+  left: 85px;
+  width: 55px;
+  height: 45px;
+  transform: translate3d(0, 0, 4px);
+}
+
+.temple-floor {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 4px;
+}
+
+.temple-column {
+  position: absolute;
+  width: 4px;
+  height: 26px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.c-1 { top: 2px; left: 2px; }
+.c-2 { top: 2px; right: 2px; }
+.c-3 { bottom: 2px; left: 2px; }
+.c-4 { bottom: 2px; right: 2px; }
+
+.temple-roof {
+  position: absolute;
+  width: calc(100% + 4px);
+  height: calc(100% + 4px);
+  top: -2px;
+  left: -2px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transform: translateZ(26px);
+  border-radius: 2px;
+}
+
+/* 3. Wind Turbine Tower */
+.windspire {
+  top: 80px;
+  left: 210px;
+  width: 40px;
+  height: 40px;
+  transform: translate3d(0, 0, 4px);
+}
+
+.spire-mast {
+  position: absolute;
+  width: 6px;
+  height: 70px;
+  background: linear-gradient(to top, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  left: 17px;
+  top: -30px;
+  transform-origin: bottom center;
+}
+
+.spire-rotors {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  top: -36px;
+  left: 14px;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.rotor-blade {
+  position: absolute;
+  width: 2px;
+  height: 38px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 0.5px solid rgba(255, 255, 255, 0.15);
+  left: 5px;
+  top: -32px;
+  transform-origin: bottom center;
+}
+
+.blade-1 { transform: rotateZ(0deg); }
+.blade-2 { transform: rotateZ(120deg); }
+.blade-3 { transform: rotateZ(240deg); }
+
+/* 4. Core Power crystal */
+.corecell {
+  top: 185px;
+  left: 190px;
+  width: 40px;
+  height: 40px;
+  transform: translate3d(0, 0, 4px);
+}
+
+.crystal-base {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  top: 5px;
+  left: 5px;
+  border-radius: 50%;
+  border: 1px solid rgba(139, 92, 246, 0.25);
+  background: rgba(139, 92, 246, 0.04);
+}
+
+.power-crystal {
+  position: absolute;
+  width: 14px;
+  height: 38px;
+  top: -4px;
+  left: 13px;
+  transform-style: preserve-3d;
+  animation: crystal-spin 6s infinite linear;
+}
+
+@keyframes crystal-spin {
+  100% { transform: rotateY(360deg) rotateX(10deg); }
+}
+
+.crystal-face {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.4) 0%, rgba(0, 242, 254, 0.2) 100%);
+  border: 0.5px solid rgba(139, 92, 246, 0.3);
+  clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+}
+
+.f-1 { transform: rotateY(0deg) translateZ(3px); }
+.f-2 { transform: rotateY(90deg) translateZ(3px); }
+.f-3 { transform: rotateY(180deg) translateZ(3px); }
+.f-4 { transform: rotateY(270deg) translateZ(3px); }
+
+/* ==========================================================================
+   SLIDE-IN INFORMATION PANELS (Glassmorphic Cards)
+   ========================================================================== */
+.info-panel-container {
+  position: absolute;
+  top: 140px;
+  right: 0;
+  z-index: 15;
+  padding: 0 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  pointer-events: none; /* click-through unless active */
+}
+
+.info-panel {
+  width: 280px;
+  background: rgba(10, 10, 15, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  padding: 24px;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.4);
+  pointer-events: auto;
+  
+  /* Slide out transition coordinates by default */
+  transform: translateX(380px);
+  opacity: 0;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.5s ease;
+  position: absolute;
+  top: 0;
+  right: 40px;
+}
+
+.info-panel.active-panel {
+  transform: translateX(0px);
+  opacity: 1;
+  position: relative;
+  right: 0;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.panel-tag {
+  font-family: monospace;
+  font-size: 0.6rem;
+  letter-spacing: 1px;
+  color: var(--text-secondary);
+}
+
+.panel-close-btn {
+  font-size: 1.1rem;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color 0.25s;
+}
+
+.panel-close-btn:hover {
+  color: var(--text-primary);
+}
+
+.info-panel h2 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.panel-divider {
+  height: 1px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.08), transparent);
+  margin-bottom: 16px;
+}
+
+.panel-desc {
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  font-weight: 300;
+  margin-bottom: 20px;
+}
+
+.panel-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  padding-top: 14px;
+}
+
+.p-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.p-stat span {
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.55rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: var(--text-muted);
+}
+
+.p-stat strong {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}

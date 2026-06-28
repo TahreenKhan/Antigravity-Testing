@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aetheria | Floating 3D Island</title>
+  <!-- Google Fonts: Outfit (headings) and Inter (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Canvas for drifting ambient stars & volumetric fog particles -->
+  <canvas id="stars-canvas"></canvas>
+
+  <!-- Sky Dome color overlay for Day/Night transitions -->
+  <div class="sky-dome" id="sky-overlay"></div>
+
+  <!-- HUD INTERFACE LAYOUT (Perimeter Overlay) -->
+  <div class="hud-frame">
+    <!-- Top HUD Banner -->
+    <header class="hud-top">
+      <div class="hud-branding">
+        <span class="hud-logo-icon"></span>
+        <h1>AETHERIA_EXP // VER-1.04</h1>
+      </div>
+      <div class="hud-time-widget">
+        <span class="hud-cycle-icon"></span>
+        <span id="cycle-label">DAYTIME MATRIX</span>
+        <span class="hud-divider">|</span>
+        <span id="zoom-readout">ZOOM: 100%</span>
+      </div>
+    </header>
+
+    <!-- Navigation Prompt Overlay -->
+    <div class="hud-prompt">
+      <div class="prompt-item"><span class="key-tag">MOUSE</span> ROTATE CAMERA</div>
+      <div class="prompt-item"><span class="key-tag">SCROLL</span> ZOOM ENVIRONMENT</div>
+      <div class="prompt-item"><span class="key-tag">CLICK</span> EXPLORE BUILDINGS</div>
+    </div>
+
+    <!-- Bottom Controls -->
+    <footer class="hud-bottom">
+      <div class="control-row">
+        <button class="hud-btn" id="btn-toggle-time">FORWARD TIME</button>
+        <button class="hud-btn" id="btn-reset-view">RESET CAMERA</button>
+      </div>
+      <div class="hud-signature">EXPLORABLE MINIATURE WORLD</div>
+    </footer>
+  </div>
+
+  <!-- INTERACTIVE 3D CHAMBER STAGE -->
+  <div class="island-stage" id="viewport-stage">
+    <div class="island-chamber" id="3d-chamber">
+
+      <!-- Floating Moon (Deep Background) -->
+      <div class="bg-moon" id="moon-node">
+        <div class="moon-body"></div>
+        <div class="moon-glow"></div>
+      </div>
+
+      <!-- Orbiting Clouds (Drifting around the island) -->
+      <div class="cloud-group">
+        <div class="cloud cloud-1"></div>
+        <div class="cloud cloud-2"></div>
+        <div class="cloud cloud-3"></div>
+      </div>
+
+      <!-- MAIN 3D FLOATING ISLAND -->
+      <div class="floating-island" id="island-node">
+        
+        <!-- Island Grass Deck (Top Circular Plate) -->
+        <div class="island-deck">
+          <div class="grass-surface"></div>
+          <div class="inner-lake"></div>
+        </div>
+
+        <!-- Rocky Base (Intersecting rotated triangular planes to model a rocky cone) -->
+        <div class="island-rocks">
+          <div class="rock-plane r-1"></div>
+          <div class="rock-plane r-2"></div>
+          <div class="rock-plane r-3"></div>
+          <div class="rock-plane r-4"></div>
+          <div class="rock-plane r-5"></div>
+          <div class="rock-plane r-6"></div>
+        </div>
+
+        <!-- WATERFALL (Cascading off the edge of the lake into the void) -->
+        <div class="waterfall-casing">
+          <div class="water-stream"></div>
+          <div class="water-drop drop-1"></div>
+          <div class="water-drop drop-2"></div>
+          <div class="water-drop drop-3"></div>
+          <div class="water-mist"></div>
+        </div>
+
+        <!-- BUILDINGS -->
+        
+        <!-- 1. ASTRAL OBSERVATORY (observatory dome) -->
+        <div class="building observatory" id="bld-observatory" data-target="observatory">
+          <div class="observatory-wall wall-front"></div>
+          <div class="observatory-wall wall-left"></div>
+          <div class="observatory-wall wall-right"></div>
+          <div class="observatory-dome">
+            <div class="dome-ring"></div>
+            <div class="dome-lens"></div>
+          </div>
+          <div class="glow-node"></div>
+        </div>
+
+        <!-- 2. WATER TEMPLE (pillars & waterfall feeder pool) -->
+        <div class="building temple" id="bld-temple" data-target="temple">
+          <div class="temple-floor"></div>
+          <div class="temple-column c-1"></div>
+          <div class="temple-column c-2"></div>
+          <div class="temple-column c-3"></div>
+          <div class="temple-column c-4"></div>
+          <div class="temple-roof"></div>
+          <div class="glow-node"></div>
+        </div>
+
+        <!-- 3. WIND SPIRE (tower spire with rotating rotors) -->
+        <div class="building windspire" id="bld-windspire" data-target="windspire">
+          <div class="spire-mast"></div>
+          <div class="spire-cap"></div>
+          <!-- Rotating rotor head -->
+          <div class="spire-rotors" id="wind-rotors">
+            <div class="rotor-blade blade-1"></div>
+            <div class="rotor-blade blade-2"></div>
+            <div class="rotor-blade blade-3"></div>
+          </div>
+          <div class="glow-node"></div>
+        </div>
+
+        <!-- 4. CORE POWER CELL (crystal power cell generator) -->
+        <div class="building corecell" id="bld-corecell" data-target="corecell">
+          <div class="crystal-base"></div>
+          <div class="power-crystal">
+            <div class="crystal-face f-1"></div>
+            <div class="crystal-face f-2"></div>
+            <div class="crystal-face f-3"></div>
+            <div class="crystal-face f-4"></div>
+          </div>
+          <div class="glow-node"></div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SLIDE-IN INFORMATION PANELS (Glassmorphic Cards) -->
+  <div class="info-panel-container" id="panel-container">
+    
+    <!-- OBSERVATORY INFO PANEL -->
+    <div class="info-panel" id="panel-observatory">
+      <div class="panel-header">
+        <span class="panel-tag">COORD_NODE // 01</span>
+        <button class="panel-close-btn">&times;</button>
+      </div>
+      <h2>Astral Observatory</h2>
+      <div class="panel-divider"></div>
+      <p class="panel-desc">
+        A high-altitude domed facility designed to catalog spatial warp folding coordinate anomalies. Aligns its quantum lens nodes with background celestial signals.
+      </p>
+      <div class="panel-stats">
+        <div class="p-stat"><span>SECTOR</span><strong>Alpha-9</strong></div>
+        <div class="p-stat"><span>LENS INDEX</span><strong>998.4</strong></div>
+        <div class="p-stat"><span>TELEMETRY</span><strong>Online</strong></div>
+      </div>
+    </div>
+
+    <!-- TEMPLE INFO PANEL -->
+    <div class="info-panel" id="panel-temple">
+      <div class="panel-header">
+        <span class="panel-tag">COORD_NODE // 02</span>
+        <button class="panel-close-btn">&times;</button>
+      </div>
+      <h2>Water Temple</h2>
+      <div class="panel-divider"></div>
+      <p class="panel-desc">
+        The source of the aetherial cascading waterfall. It houses filtration channels that recycle clean power nodes from the core lake and release them into the void.
+      </p>
+      <div class="panel-stats">
+        <div class="p-stat"><span>FEED RATE</span><strong>4,800 L/s</strong></div>
+        <div class="p-stat"><span>FILTER</span><strong>99.98%</strong></div>
+        <div class="p-stat"><span>LAKE DEPT</span><strong>48 m</strong></div>
+      </div>
+    </div>
+
+    <!-- WIND SPIRE INFO PANEL -->
+    <div class="info-panel" id="panel-windspire">
+      <div class="panel-header">
+        <span class="panel-tag">COORD_NODE // 03</span>
+        <button class="panel-close-btn">&times;</button>
+      </div>
+      <h2>Wind Turbine Spire</h2>
+      <div class="panel-divider"></div>
+      <p class="panel-desc">
+        A mechanical wind turbine capturing localized thermal drafts generated by the void core. The rotating rotor blades translate kinetic energy back into secondary grids.
+      </p>
+      <div class="panel-stats">
+        <div class="p-stat"><span>VELOCITY</span><strong>82 RPM</strong></div>
+        <div class="p-stat"><span>GRID GEN</span><strong>1.4 GWh</strong></div>
+        <div class="p-stat"><span>BLADES</span><strong>3 Carbon</strong></div>
+      </div>
+    </div>
+
+    <!-- CORE CELL INFO PANEL -->
+    <div class="info-panel" id="panel-corecell">
+      <div class="panel-header">
+        <span class="panel-tag">COORD_NODE // 04</span>
+        <button class="panel-close-btn">&times;</button>
+      </div>
+      <h2>Core Power Cell</h2>
+      <div class="panel-divider"></div>
+      <p class="panel-desc">
+        A floating quantum power cell crystal generator channeling grid frequency directly from the floating core nodes. Emits volumetric light beams and energy fields.
+      </p>
+      <div class="panel-stats">
+        <div class="p-stat"><span>CELL TYPE</span><strong>Quantum</strong></div>
+        <div class="p-stat"><span>CAPACIT</span><strong>99.984%</strong></div>
+        <div class="p-stat"><span>RADIATION</span><strong>0.00%</strong></div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

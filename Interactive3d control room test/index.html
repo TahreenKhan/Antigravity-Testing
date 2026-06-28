@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quantum Command Deck</title>
+  <!-- Google Fonts: Outfit (headings) and Inter (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Background Canvas for Space & Shockwave Particles -->
+  <canvas id="stage-canvas"></canvas>
+
+  <!-- Volumetric Lighting Cones in Backdrop -->
+  <div class="volumetric-stage">
+    <div class="light-cone cone-left"></div>
+    <div class="light-cone cone-right"></div>
+  </div>
+
+  <!-- HUD INTERFACE LAYOUT (Perimeter Overlay) -->
+  <div class="hud-frame">
+    <!-- Top HUD Banner -->
+    <header class="hud-top">
+      <div class="hud-branding">
+        <span class="hud-logo-icon"></span>
+        <h1>COMMAND_DECK [AETHER-9]</h1>
+      </div>
+      <div class="hud-status">
+        <span class="hud-pulse-dot"></span>
+        <span class="hud-status-text">NODE INTEGRATION ONLINE</span>
+        <span class="hud-divider">|</span>
+        <span class="hud-timer" id="hud-clock">00:00:00 UTC</span>
+      </div>
+    </header>
+
+    <!-- Left HUD Info Sidebar -->
+    <aside class="hud-side-left">
+      <div class="hud-widget">
+        <div class="widget-header">SYSTEM COORD</div>
+        <div class="coords-display">
+          <div>LAT: <span id="val-lat">0.000</span>°</div>
+          <div>LON: <span id="val-lon">0.000</span>°</div>
+          <div>ALT: <span id="val-alt">380</span>km</div>
+        </div>
+      </div>
+      <div class="hud-widget">
+        <div class="widget-header">VECTOR DENSITY</div>
+        <div class="signal-bar"><span style="width: 82%;"></span></div>
+        <div class="signal-bar"><span style="width: 65%;"></span></div>
+        <div class="signal-bar"><span style="width: 48%;"></span></div>
+      </div>
+    </aside>
+
+    <!-- Right HUD Info Sidebar -->
+    <aside class="hud-side-right">
+      <div class="hud-widget">
+        <div class="widget-header">CORE TEMPERATURE</div>
+        <div class="readout-temp"><span id="core-temp">328.4</span> K</div>
+      </div>
+      <div class="hud-widget">
+        <div class="widget-header">STABILITY THRESHOLD</div>
+        <div class="readout-stability">99.984%</div>
+      </div>
+    </aside>
+
+    <!-- Bottom HUD controls -->
+    <footer class="hud-bottom">
+      <button class="hud-btn" id="btn-overload">CORE DETONATE</button>
+      <button class="hud-btn" id="btn-reset-rot">RESET VIEW</button>
+      <div class="hud-signature">SYSTEMS INTEGRATED // SECURE LINK</div>
+    </footer>
+  </div>
+
+  <!-- INTERACTIVE 3D CHAMBER STAGE -->
+  <div class="command-stage" id="viewport-stage">
+    <div class="control-room" id="3d-room">
+
+      <!-- 3D Reflective Glass Floor -->
+      <div class="control-floor"></div>
+
+      <!-- 3D Vector Laser Beams (Core to Nodes) -->
+      <div class="beam-lines">
+        <div class="deck-beam" id="beam-0"><div class="beam-pulse-bead"></div></div>
+        <div class="deck-beam" id="beam-1"><div class="beam-pulse-bead"></div></div>
+        <div class="deck-beam" id="beam-2"><div class="beam-pulse-bead"></div></div>
+        <div class="deck-beam" id="beam-3"><div class="beam-pulse-bead"></div></div>
+        <div class="deck-beam" id="beam-4"><div class="beam-pulse-bead"></div></div>
+        <div class="deck-beam" id="beam-5"><div class="beam-pulse-bead"></div></div>
+      </div>
+
+      <!-- Holographic Core (Center) -->
+      <div class="hologram-core" id="core-node">
+        <div class="core-globe"></div>
+        <div class="core-orbit core-rx"></div>
+        <div class="core-orbit core-ry"></div>
+        <div class="core-orbit core-rz"></div>
+        <!-- Pulse Glow shockwave element -->
+        <div class="core-pulse-wave" id="shockwave"></div>
+      </div>
+
+      <!-- Orbiting Cards Container (Positions computed dynamically in JS) -->
+      <div class="orbiting-group" id="orbit-container">
+        
+        <!-- CARD 1: SHIELD MATRIX -->
+        <div class="carousel-card" data-index="0">
+          <div class="card-glare"></div>
+          <div class="card-inner">
+            <div class="card-header">
+              <span class="sys-dot dot-cyan"></span>
+              <span class="sys-tag">SYS-01</span>
+              <button class="close-btn">&times;</button>
+            </div>
+            <div class="card-body">
+              <div class="card-title-row">
+                <div class="icon-box">🛡️</div>
+                <h3>Shield Matrix</h3>
+              </div>
+              <p class="card-brief">Volumetric electromagnetic deflectors active. Polar lattice coverage remains at 100% capacity.</p>
+              
+              <!-- Hidden details panel revealed only on focus breakout -->
+              <div class="card-details">
+                <div class="details-divider"></div>
+                <div class="details-stats">
+                  <div class="stat"><span>VOLTAGE</span><strong>8.4 GV</strong></div>
+                  <div class="stat"><span>HARMONIC</span><strong>482 Hz</strong></div>
+                  <div class="stat"><span>LATTICES</span><strong>6 Arrays</strong></div>
+                </div>
+                <p class="details-desc">Provides primary defense envelopes mapping coordinates across low-altitude orbit layers, locking energy modules from solar radiation waves.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 2: WEAPON CONTROL -->
+        <div class="carousel-card" data-index="1">
+          <div class="card-glare"></div>
+          <div class="card-inner">
+            <div class="card-header">
+              <span class="sys-dot dot-red"></span>
+              <span class="sys-tag">SYS-02</span>
+              <button class="close-btn">&times;</button>
+            </div>
+            <div class="card-body">
+              <div class="card-title-row">
+                <div class="icon-box">⚔️</div>
+                <h3>Weapon Control</h3>
+              </div>
+              <p class="card-brief">Quantum disruptor stacks offline. Charging secondary laser capacitors to peak values.</p>
+              
+              <div class="card-details">
+                <div class="details-divider"></div>
+                <div class="details-stats">
+                  <div class="stat"><span>CAPACITOR</span><strong>92%</strong></div>
+                  <div class="stat"><span>LASERS</span><strong>Dual Stacks</strong></div>
+                  <div class="stat"><span>TARGETING</span><strong>Lock-on</strong></div>
+                </div>
+                <p class="details-desc">Manages targeting arrays aligning coordinate projections towards threat nodes. Requires core power sync clearance to arm cells.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 3: POWER CELLS -->
+        <div class="carousel-card" data-index="2">
+          <div class="card-glare"></div>
+          <div class="card-inner">
+            <div class="card-header">
+              <span class="sys-dot dot-amber"></span>
+              <span class="sys-tag">SYS-03</span>
+              <button class="close-btn">&times;</button>
+            </div>
+            <div class="card-body">
+              <div class="card-title-row">
+                <div class="icon-box">🔋</div>
+                <h3>Power Cells</h3>
+              </div>
+              <p class="card-brief">Core fuel cells balancing tritium ratios. Current output: 4.8 GWh clean energy grids.</p>
+              
+              <div class="card-details">
+                <div class="details-divider"></div>
+                <div class="details-stats">
+                  <div class="stat"><span>RATIO</span><strong>99.98%</strong></div>
+                  <div class="stat"><span>FEED RATE</span><strong>12.4 g/hr</strong></div>
+                  <div class="stat"><span>CAPACITY</span><strong>4.8 GWh</strong></div>
+                </div>
+                <p class="details-desc">Maintains clean fission balances inside fuel rods, cooling stabilizer tanks dynamically to counter heat spikes.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 4: SATELLITE LINK -->
+        <div class="carousel-card" data-index="3">
+          <div class="card-glare"></div>
+          <div class="card-inner">
+            <div class="card-header">
+              <span class="sys-dot dot-cyan"></span>
+              <span class="sys-tag">SYS-04</span>
+              <button class="close-btn">&times;</button>
+            </div>
+            <div class="card-body">
+              <div class="card-title-row">
+                <div class="icon-box">🛰️</div>
+                <h3>Satellite Link</h3>
+              </div>
+              <p class="card-brief">Secure satellite sync channels verified. Laser coordinates locked to main node.</p>
+              
+              <div class="card-details">
+                <div class="details-divider"></div>
+                <div class="details-stats">
+                  <div class="stat"><span>PING</span><strong>4.2 ms</strong></div>
+                  <div class="stat"><span>DECK SYNC</span><strong>Locked</strong></div>
+                  <div class="stat"><span>SATELLITES</span><strong>8 Nodes</strong></div>
+                </div>
+                <p class="details-desc">Routes real-time coordinate data to orbiting nodes, maintaining high-altitude satellite meshes via secure laser grids.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 5: ENGINE CORE -->
+        <div class="carousel-card" data-index="4">
+          <div class="card-glare"></div>
+          <div class="card-inner">
+            <div class="card-header">
+              <span class="sys-dot dot-purple"></span>
+              <span class="sys-tag">SYS-05</span>
+              <button class="close-btn">&times;</button>
+            </div>
+            <div class="card-body">
+              <div class="card-title-row">
+                <div class="icon-box">⚙️</div>
+                <h3>Engine Core</h3>
+              </div>
+              <p class="card-brief">Magnetic stabilizer struts calibrated. Anti-grav structural lock operational.</p>
+              
+              <div class="card-details">
+                <div class="details-divider"></div>
+                <div class="details-stats">
+                  <div class="stat"><span>PRESSURE</span><strong>1,200 kPa</strong></div>
+                  <div class="stat"><span>GRID FREQ</span><strong>482 GHz</strong></div>
+                  <div class="stat"><span>STABILIZER</span><strong>Online</strong></div>
+                </div>
+                <p class="details-desc">Engages the mechanical casings of the central core, locking structures during fission operations to prevent spatial displacement.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 6: QUANTUM NETWORK -->
+        <div class="carousel-card" data-index="5">
+          <div class="card-glare"></div>
+          <div class="card-inner">
+            <div class="card-header">
+              <span class="sys-dot dot-cyan"></span>
+              <span class="sys-tag">SYS-06</span>
+              <button class="close-btn">&times;</button>
+            </div>
+            <div class="card-body">
+              <div class="card-title-row">
+                <div class="icon-box">📡</div>
+                <h3>Quantum Network</h3>
+              </div>
+              <p class="card-brief">Entanglement processor linking secondary virtual meshes. Secure sync operational.</p>
+              
+              <div class="card-details">
+                <div class="details-divider"></div>
+                <div class="details-stats">
+                  <div class="stat"><span>PROCESSORS</span><strong>128 Qubits</strong></div>
+                  <div class="stat"><span>INTEGRATION</span><strong>99.98%</strong></div>
+                  <div class="stat"><span>ENTANGLE</span><strong>Sync Active</strong></div>
+                </div>
+                <p class="details-desc">Supervises high-speed quantum calculation tasks, routing algorithms to prevent lag thresholds inside command deck components.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,792 @@
+/* ==========================================================================
+   3D Control Room Command Center - Styling
+   ========================================================================== */
+
+/* Color Palette System */
+:root {
+  --bg-space: #020204;
+  --bg-deck: rgba(8, 10, 18, 0.45);
+  --border-deck: rgba(255, 255, 255, 0.05);
+  --text-primary: #F8FAFC;
+  --text-secondary: #94A3B8;
+  --text-muted: #475569;
+
+  /* Hologram Accents */
+  --accent-cyan: #00f2fe;
+  --accent-cyan-glow: rgba(0, 242, 254, 0.4);
+  --accent-purple: #8B5CF6;
+  --accent-purple-glow: rgba(139, 92, 246, 0.4);
+  --accent-red: #EF4444;
+  --accent-red-glow: rgba(239, 68, 68, 0.4);
+  --accent-amber: #F59E0B;
+  --accent-amber-glow: rgba(245, 158, 11, 0.4);
+  --accent-emerald: #10B981;
+
+  --transition-premium: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-snappy: all 0.25s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Reset Constraints */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-space);
+  color: var(--text-primary);
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  position: relative;
+  user-select: none;
+}
+
+/* Background Canvas Layer */
+#stage-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Volumetric Light Cones Backdrop */
+.volumetric-stage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0.15;
+}
+
+.light-cone {
+  position: absolute;
+  bottom: -10%;
+  width: 60vh;
+  height: 120vh;
+  background: lch(50% 50% 240 / 0.1);
+  transform-origin: bottom center;
+  filter: blur(80px);
+}
+
+.cone-left {
+  left: 20%;
+  background: linear-gradient(35deg, var(--accent-cyan-glow) 0%, transparent 70%);
+  transform: rotate(-15deg);
+  animation: sway-left 14s infinite alternate ease-in-out;
+}
+
+.cone-right {
+  right: 20%;
+  background: linear-gradient(-35deg, var(--accent-purple-glow) 0%, transparent 70%);
+  transform: rotate(15deg);
+  animation: sway-right 18s infinite alternate ease-in-out;
+}
+
+@keyframes sway-left {
+  0% { transform: rotate(-22deg) scaleX(0.9); }
+  100% { transform: rotate(-8deg) scaleX(1.1); }
+}
+
+@keyframes sway-right {
+  0% { transform: rotate(8deg) scaleX(1.1); }
+  100% { transform: rotate(22deg) scaleX(0.9); }
+}
+
+/* ==========================================================================
+   HUD SYSTEM OVERLAYS (Border Control Dashboard)
+   ========================================================================== */
+.hud-frame {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+  pointer-events: none; /* Let clicks pass through to 3D stage */
+}
+
+/* HUD Top Header Banner */
+.hud-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 24px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+  background: linear-gradient(to bottom, rgba(2, 2, 4, 0.8), transparent);
+  pointer-events: auto;
+}
+
+.hud-branding {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.hud-logo-icon {
+  width: 16px;
+  height: 16px;
+  background-color: var(--accent-cyan);
+  box-shadow: 0 0 10px var(--accent-cyan);
+  clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+  animation: logo-spin 6s infinite linear;
+}
+
+@keyframes logo-spin {
+  100% { transform: rotate(360deg); }
+}
+
+.hud-branding h1 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  color: var(--text-primary);
+}
+
+.hud-status {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: var(--text-secondary);
+}
+
+.hud-pulse-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--accent-emerald);
+  box-shadow: 0 0 8px var(--accent-emerald);
+  animation: pulse-green 1.5s infinite;
+}
+
+@keyframes pulse-green {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+.hud-divider {
+  color: var(--text-muted);
+}
+
+.hud-timer {
+  font-family: monospace;
+}
+
+/* HUD Sidebars */
+.hud-side-left, .hud-side-right {
+  position: absolute;
+  top: 140px;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  padding: 0 40px;
+}
+
+.hud-side-left { left: 0; }
+.hud-side-right { right: 0; }
+
+.hud-widget {
+  background: var(--bg-deck);
+  border: 1px solid var(--border-deck);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 12px;
+  padding: 16px 20px;
+  width: 220px;
+  pointer-events: auto;
+}
+
+.widget-header {
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.coords-display {
+  font-family: monospace;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.coords-display span {
+  color: var(--accent-cyan);
+}
+
+.signal-bar {
+  height: 4px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 2px;
+  margin-bottom: 8px;
+  overflow: hidden;
+}
+
+.signal-bar span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple));
+}
+
+.readout-temp {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--accent-amber);
+}
+
+.readout-stability {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--accent-cyan);
+}
+
+/* HUD Footer controls */
+.hud-bottom {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 24px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid rgba(255, 255, 255, 0.03);
+  background: linear-gradient(to top, rgba(2, 2, 4, 0.8), transparent);
+  pointer-events: auto;
+}
+
+.hud-btn {
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  padding: 8px 18px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: var(--transition-snappy);
+}
+
+.hud-btn:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: var(--text-primary);
+  transform: translateY(-1px);
+}
+
+#btn-overload {
+  border-color: rgba(239, 68, 68, 0.2);
+  color: rgba(239, 68, 68, 0.8);
+}
+
+#btn-overload:hover {
+  background: rgba(239, 68, 68, 0.08);
+  border-color: rgba(239, 68, 68, 0.4);
+  color: var(--accent-red);
+  box-shadow: 0 0 15px rgba(239, 68, 68, 0.15);
+}
+
+.hud-signature {
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   INTERACTIVE 3D CHAMBER STAGE
+   ========================================================================== */
+.command-stage {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  perspective: 1200px;
+}
+
+/* 3D Rotating Chamber Container */
+.control-room {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transform-style: preserve-3d;
+  will-change: transform;
+  /* CSS custom properties updated smoothly in JS requestAnimationFrame */
+  transform: rotateX(var(--room-rot-x, 0deg)) rotateY(var(--room-rot-y, 0deg)) translateZ(var(--room-z, 0px));
+  transition: transform 0.12s ease-out;
+}
+
+/* 3D Reflective Glass Floor */
+.control-floor {
+  position: absolute;
+  width: 680px;
+  height: 680px;
+  background: radial-gradient(circle, rgba(0, 242, 254, 0.04) 0%, transparent 70%);
+  border: 1.5px solid rgba(255, 255, 255, 0.03);
+  border-radius: 50%;
+  transform: rotateX(90deg) translateZ(190px);
+  pointer-events: none;
+  transform-style: preserve-3d;
+  box-shadow: inset 0 0 35px rgba(0, 242, 254, 0.02);
+}
+
+.control-floor::before {
+  content: "";
+  position: absolute;
+  top: calc(50% - 35px);
+  left: calc(50% - 35px);
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--accent-cyan-glow) 0%, transparent 70%);
+  filter: blur(12px);
+  opacity: 0.35;
+  transform: translateZ(-2px);
+}
+
+/* 3D Vector Laser Beams (Core to Nodes) */
+.beam-lines {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.deck-beam {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(0, 242, 254, 0.22) 0%, rgba(139, 92, 246, 0.04) 100%);
+  transform-origin: left center;
+  pointer-events: none;
+  transform-style: preserve-3d;
+  will-change: transform, width;
+  opacity: 0.6;
+  transition: opacity 0.5s ease;
+}
+
+/* Dim beams if focused card is active */
+.has-focused-card .deck-beam:not(.active-beam) {
+  opacity: 0.01;
+}
+
+.deck-beam.active-beam {
+  opacity: 0.95;
+  background: linear-gradient(90deg, rgba(0, 242, 254, 0.8) 0%, rgba(139, 92, 246, 0.4) 100%);
+  height: 1.5px;
+  box-shadow: 0 0 10px rgba(0, 242, 254, 0.3);
+}
+
+.beam-pulse-bead {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #FFFFFF;
+  box-shadow: 0 0 10px var(--accent-cyan), 0 0 20px var(--accent-cyan);
+  top: -2.5px;
+  left: 0%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Pulse trigger adds laser bead animation */
+.deck-beam.pulse-trigger .beam-pulse-bead {
+  animation: beam-pulse-anim 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+@keyframes beam-pulse-anim {
+  0% { left: 0%; opacity: 1; transform: scale(0.8); }
+  50% { transform: scale(1.2); }
+  100% { left: 100%; opacity: 0; transform: scale(0.6); }
+}
+
+/* --------------------------------------------------------------------------
+   Holographic Energy Core (Center)
+   -------------------------------------------------------------------------- */
+.hologram-core {
+  position: absolute;
+  width: 130px;
+  height: 130px;
+  left: calc(50% - 65px);
+  top: calc(50% - 65px);
+  transform-style: preserve-3d;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: filter 0.6s, opacity 0.6s;
+  z-index: 10;
+}
+
+.core-globe {
+  position: absolute;
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #FFFFFF 0%, var(--accent-cyan) 50%, var(--accent-purple) 90%, transparent 100%);
+  filter: drop-shadow(0 0 25px rgba(0, 242, 254, 0.85));
+  animation: core-bob 4s infinite alternate ease-in-out;
+}
+
+@keyframes core-bob {
+  0% { transform: translateY(-4px) scale(0.95); opacity: 0.9; }
+  100% { transform: translateY(4px) scale(1.05); opacity: 1; }
+}
+
+/* Orbiting Rings forming core cage */
+.core-orbit {
+  position: absolute;
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(0, 242, 254, 0.35);
+  box-shadow: 0 0 15px rgba(0, 242, 254, 0.05), inset 0 0 15px rgba(0, 242, 254, 0.05);
+}
+
+.core-rx { transform: rotateX(90deg); animation: core-rot-x 8s infinite linear; }
+.core-ry { transform: rotateY(90deg); animation: core-rot-y 9s infinite linear; }
+.core-rz { transform: rotateZ(45deg); animation: core-rot-z 10s infinite linear; }
+
+@keyframes core-rot-x {
+  0% { transform: rotateX(90deg) rotateZ(0deg); }
+  100% { transform: rotateX(90deg) rotateZ(360deg); }
+}
+@keyframes core-rot-y {
+  0% { transform: rotateY(90deg) rotateZ(0deg); }
+  100% { transform: rotateY(90deg) rotateZ(-360deg); }
+}
+@keyframes core-rot-z {
+  0% { transform: rotateZ(0deg); }
+  100% { transform: rotateZ(360deg); }
+}
+
+/* Expanding Core Detonation Pulse shockwave */
+.core-pulse-wave {
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  border: 3px solid var(--accent-cyan);
+  box-shadow: 0 0 25px var(--accent-cyan);
+  opacity: 0;
+  transform: scale(0.8);
+  pointer-events: none;
+}
+
+/* Active Detonation triggers visual pulse classes */
+.core-pulse-wave.pulse-active {
+  animation: shockwave-ripple 1s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+}
+
+@keyframes shockwave-ripple {
+  0% { transform: scale(0.8); opacity: 0.95; border-color: var(--accent-cyan); box-shadow: 0 0 25px var(--accent-cyan); }
+  50% { border-color: var(--accent-purple); box-shadow: 0 0 45px var(--accent-purple); }
+  100% { transform: scale(5.5); opacity: 0; border-color: transparent; box-shadow: 0 0 0px transparent; }
+}
+
+/* Fades core node down during focused breakouts */
+.has-focused-card .hologram-core {
+  opacity: 0.05;
+  filter: blur(8px);
+}
+
+/* --------------------------------------------------------------------------
+   Orbiting System Nodes (Carousel Cards)
+   -------------------------------------------------------------------------- */
+.orbiting-group {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+.carousel-card {
+  position: absolute;
+  width: 220px;
+  height: 250px;
+  top: calc(50% - 125px);
+  left: calc(50% - 110px);
+  transform-style: preserve-3d;
+  will-change: transform, opacity, filter;
+  /* Transitions deliver Depth of Field (DoF) smoothing */
+  transition: opacity 0.5s ease, filter 0.5s ease;
+  pointer-events: auto;
+}
+
+/* Card glass base wrapper */
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 16px;
+  background: var(--bg-deck);
+  border: 1px solid var(--border-deck);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  box-shadow: 0 16px 35px rgba(0, 0, 0, 0.35);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transform-style: preserve-3d;
+  cursor: pointer;
+  transition: border-color 0.3s, background-color 0.3s, box-shadow 0.3s;
+}
+
+/* Floating HUD Accent brackets inside card corners */
+.card-inner::before, .card-inner::after {
+  content: "";
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-color: rgba(255, 255, 255, 0.15);
+  border-style: solid;
+  transition: border-color 0.3s;
+}
+
+.card-inner::before { top: 10px; left: 10px; border-width: 1.5px 0 0 1.5px; }
+.card-inner::after { bottom: 10px; right: 10px; border-width: 0 1.5px 1.5px 0; }
+
+/* Blinking Status Indicators */
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  padding-bottom: 8px;
+}
+
+.sys-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  animation: dot-pulse 1.8s infinite alternate ease-in-out;
+}
+
+@keyframes dot-pulse {
+  0% { opacity: 0.3; }
+  100% { opacity: 1; }
+}
+
+.dot-cyan { background-color: var(--accent-cyan); box-shadow: 0 0 6px var(--accent-cyan); }
+.dot-red { background-color: var(--accent-red); box-shadow: 0 0 6px var(--accent-red); }
+.dot-amber { background-color: var(--accent-amber); box-shadow: 0 0 6px var(--accent-amber); }
+.dot-purple { background-color: var(--accent-purple); box-shadow: 0 0 6px var(--accent-purple); }
+
+.sys-tag {
+  font-family: monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.8px;
+  color: var(--text-secondary);
+}
+
+/* Close Button (Hidden in normal orbit loop) */
+.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  font-size: 1.1rem;
+  font-weight: 500;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s, color 0.2s;
+}
+
+.close-btn:hover {
+  color: var(--text-primary);
+}
+
+.carousel-card.focused .close-btn {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Card content body layout */
+.card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  margin-top: 14px;
+}
+
+.card-title-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.icon-box {
+  font-size: 1.1rem;
+}
+
+.card-body h3 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.card-brief {
+  color: var(--text-secondary);
+  font-size: 0.72rem;
+  line-height: 1.45;
+  font-weight: 300;
+}
+
+/* --------------------------------------------------------------------------
+   Focused Expanded Details (reveals under card center breakout)
+   -------------------------------------------------------------------------- */
+.card-details {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-height 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.5s ease;
+}
+
+.details-divider {
+  height: 1px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.08), transparent);
+  margin: 14px 0;
+}
+
+.details-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.stat span {
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.55rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: var(--text-muted);
+}
+
+.stat strong {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.details-desc {
+  font-size: 0.72rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  font-weight: 300;
+}
+
+/* Hover scales glow boundaries */
+.carousel-card:not(.focused):hover .card-inner {
+  border-color: rgba(0, 242, 254, 0.25);
+  background: rgba(10, 12, 22, 0.65);
+  box-shadow: 
+    0 25px 50px rgba(0, 0, 0, 0.5),
+    0 0 20px rgba(0, 242, 254, 0.08);
+}
+
+.carousel-card:not(.focused):hover .card-inner::before,
+.carousel-card:not(.focused):hover .card-inner::after {
+  border-color: var(--accent-cyan);
+}
+
+/* Card Cursor Glare Highlights */
+.card-glare {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 16px;
+  pointer-events: none;
+  background: radial-gradient(
+    circle 120px at var(--card-glare-x, 50%) var(--card-glare-y, 50%),
+    rgba(255, 255, 255, 0.05),
+    transparent 80%
+  );
+  z-index: 2;
+}
+
+/* --------------------------------------------------------------------------
+   Focused Center Breakout Styles
+   -------------------------------------------------------------------------- */
+.carousel-card.focused {
+  z-index: 100 !important;
+}
+
+.carousel-card.focused .card-inner {
+  width: 380px;
+  height: 380px;
+  border-color: rgba(0, 242, 254, 0.35);
+  background: rgba(8, 10, 18, 0.85);
+  box-shadow: 
+    0 35px 70px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  cursor: default;
+}
+
+.carousel-card.focused .card-details {
+  max-height: 200px;
+  opacity: 1;
+}
+
+.carousel-card.focused .card-inner::before,
+.carousel-card.focused .card-inner::after {
+  border-color: var(--accent-cyan);
+}
+
+/* Dim & blur unselected orbiting cards during breakouts */
+.has-focused-card .carousel-card:not(.focused) {
+  opacity: 0.03;
+  filter: blur(10px);
+  pointer-events: none;
+}

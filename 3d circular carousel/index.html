@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quantum Systems | 3D Holographic Control Deck</title>
+  <!-- Google Fonts: Outfit (headings) and Inter (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Canvas for interactive background particles -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- Aurora effect background blobs -->
+  <div class="aurora-container">
+    <div class="aurora-blob aurora-1"></div>
+    <div class="aurora-blob aurora-2"></div>
+    <div class="aurora-blob aurora-3"></div>
+  </div>
+
+  <!-- Cybernetic vertical light beams -->
+  <div class="light-beams">
+    <div class="light-beam beam-1"></div>
+    <div class="light-beam beam-2"></div>
+    <div class="light-beam beam-3"></div>
+  </div>
+
+  <!-- Main Viewport Interface -->
+  <main class="viewport-container">
+    
+    <!-- Top Premium Brand Header -->
+    <header class="system-header">
+      <div class="header-logo">
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="50,15 90,38 90,82 50,95 10,82 10,38" fill="none" stroke="currentColor" stroke-width="6"/>
+          <circle cx="50" cy="53" r="15" fill="currentColor"/>
+        </svg>
+        <span>QUANTUM ORBIT</span>
+      </div>
+      <div class="system-status">
+        <span class="status-indicator"></span>
+        <span class="status-text">DECK ACTIVE [v3.0.1]</span>
+      </div>
+    </header>
+
+    <!-- Interactive 3D Carousel Stage -->
+    <section class="carousel-stage" id="carousel-stage">
+      <div class="carousel-instruction">Swipe horizontally • Scroll mouse relative to center for parallax</div>
+      
+      <!-- The container positioned by Javascript -->
+      <div class="carousel-track" id="carousel-track">
+        
+        <!-- Card 1: Neural Core -->
+        <div class="carousel-card" data-index="0">
+          <div class="card-glow"></div>
+          <div class="card-glare"></div>
+          <div class="card-inner">
+            <!-- HUD Glowing L-Corner Accents -->
+            <div class="corner-accent top-left"></div>
+            <div class="corner-accent top-right"></div>
+            <div class="corner-accent bottom-left"></div>
+            <div class="corner-accent bottom-right"></div>
+            <!-- Status indicator light -->
+            <span class="indicator-light pulse-fast"></span>
+
+            <button class="close-btn" aria-label="Close detail panel">&times;</button>
+            
+            <div class="card-face">
+              <div class="card-num">01</div>
+              <div class="card-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/>
+                  <path d="M12 6v12M8 10h8"/>
+                  <circle cx="12" cy="10" r="1"/>
+                </svg>
+              </div>
+              <h3 class="card-title">Neural Engine</h3>
+              <p class="card-tagline">Cognitive synapse mapping & prediction models.</p>
+              <span class="inspect-btn">Inspect System</span>
+            </div>
+            
+            <div class="card-detail">
+              <div class="detail-divider"></div>
+              <h4>Operational Status</h4>
+              <div class="stat-grid">
+                <div class="stat-item"><h5>SYNAPSE RATIO</h5><p>98.7%</p></div>
+                <div class="stat-item"><h5>LATENCY</h5><p>0.84ms</p></div>
+                <div class="stat-item"><h5>LOAD</h5><p>42.1 GFLOPS</p></div>
+              </div>
+              <p class="detail-desc">
+                The Neural Engine operates as the core cognition synthesizer. It leverages deep bio-mimetic algorithms to predict systemic load fluctuations and coordinate cluster computing protocols across secondary nodes.
+              </p>
+              <p class="detail-desc">
+                By modeling human synaptic structures, it actively adapts to incoming telemetry streams in real time. The engine can re-route operational tasks in less than a millisecond, preventing computational choke points before they occur.
+              </p>
+              <p class="detail-desc">
+                Integration with the Quantum Orbit core guarantees absolute phase coherence during cross-nodal execution. Security checks run in a homomorphic loop, ensuring mathematical validation without exposing memory buffers.
+              </p>
+              <div class="system-status-pill online">ONLINE & READY</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: Bio-Synthesis -->
+        <div class="carousel-card" data-index="1">
+          <div class="card-glow"></div>
+          <div class="card-glare"></div>
+          <div class="card-inner">
+            <div class="corner-accent top-left"></div>
+            <div class="corner-accent top-right"></div>
+            <div class="corner-accent bottom-left"></div>
+            <div class="corner-accent bottom-right"></div>
+            <span class="indicator-light pulse-slow"></span>
+            
+            <button class="close-btn" aria-label="Close detail panel">&times;</button>
+            
+            <div class="card-face">
+              <div class="card-num">02</div>
+              <div class="card-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4.5 16.5c-1.5 1.25-2.5 3-2.5 5h20c0-2-1-3.75-2.5-5"/>
+                  <path d="M12 2C6.5 2 2 6.5 2 12c0 2.5 1 4.5 2.5 6h15c1.5-1.5 2.5-3.5 2.5-6 0-5.5-4.5-10-10-10z"/>
+                  <path d="M9 12l2 2 4-4"/>
+                </svg>
+              </div>
+              <h3 class="card-title">Bio-Synthesis</h3>
+              <p class="card-tagline">Synthetic cell sequencing & mutation vectors.</p>
+              <span class="inspect-btn">Inspect System</span>
+            </div>
+            
+            <div class="card-detail">
+              <div class="detail-divider"></div>
+              <h4>Operational Status</h4>
+              <div class="stat-grid">
+                <div class="stat-item"><h5>SEQUENCING</h5><p>ACTIVE</p></div>
+                <div class="stat-item"><h5>ACCURACY</h5><p>99.999%</p></div>
+                <div class="stat-item"><h5>BIOMASS</h5><p>4.2 kg/hr</p></div>
+              </div>
+              <p class="detail-desc">
+                Synthesizing targeted cellular structures using real-time generative molecular models. This matrix controls peptide alignment and ensures biological sequences remain error-free during automated cell assembly loops.
+              </p>
+              <p class="detail-desc">
+                The synthesis array incorporates adaptive thermal chambers to protect living cellular strands. Using real-time visual neural checks, mutation vectors are filtered out prior to biological folding.
+              </p>
+              <p class="detail-desc">
+                Future updates will integrate atomic-level manipulation grids, allowing the system to bond inorganic compounds with synthetic protein lattices for cybernetic implant production.
+              </p>
+              <div class="system-status-pill online">ONLINE & READY</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3: Crypto Core -->
+        <div class="carousel-card" data-index="2">
+          <div class="card-glow"></div>
+          <div class="card-glare"></div>
+          <div class="card-inner">
+            <div class="corner-accent top-left"></div>
+            <div class="corner-accent top-right"></div>
+            <div class="corner-accent bottom-left"></div>
+            <div class="corner-accent bottom-right"></div>
+            <span class="indicator-light pulse-fast"></span>
+            
+            <button class="close-btn" aria-label="Close detail panel">&times;</button>
+            
+            <div class="card-face">
+              <div class="card-num">03</div>
+              <div class="card-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                  <circle cx="12" cy="16" r="1"/>
+                </svg>
+              </div>
+              <h3 class="card-title">Crypto Core</h3>
+              <p class="card-tagline">Post-quantum cryptography & block ledgers.</p>
+              <span class="inspect-btn">Inspect System</span>
+            </div>
+            
+            <div class="card-detail">
+              <div class="detail-divider"></div>
+              <h4>Operational Status</h4>
+              <div class="stat-grid">
+                <div class="stat-item"><h5>CIPHER KEY</h5><p>PQ-NIST5</p></div>
+                <div class="stat-item"><h5>INTEGRITY</h5><p>100%</p></div>
+                <div class="stat-item"><h5>SYNC MODE</h5><p>LEDGER-3</p></div>
+              </div>
+              <p class="detail-desc">
+                Ensures cross-platform security against quantum decrypt-attacks. Crypto Core manages multi-layered, homomorphic encryption ciphers, wrapping data transit streams in dynamic cryptographic structures.
+              </p>
+              <p class="detail-desc">
+                The system dynamically generates complex key arrays, periodically shifting hashing algorithms based on active threat indicators. High-speed ledger checks prevent block forgery at microsecond scales.
+              </p>
+              <p class="detail-desc">
+                With post-quantum signatures deployed at the root, the ledger remains mathematically immune to shore-algorithm quantum decryptions, locking structural integrity on all satellite grids.
+              </p>
+              <div class="system-status-pill online">ONLINE & READY</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4: Hyper-Drive -->
+        <div class="carousel-card" data-index="3">
+          <div class="card-glow"></div>
+          <div class="card-glare"></div>
+          <div class="card-inner">
+            <div class="corner-accent top-left"></div>
+            <div class="corner-accent top-right"></div>
+            <div class="corner-accent bottom-left"></div>
+            <div class="corner-accent bottom-right"></div>
+            <span class="indicator-light alert-glow"></span>
+            
+            <button class="close-btn" aria-label="Close detail panel">&times;</button>
+            
+            <div class="card-face">
+              <div class="card-num">04</div>
+              <div class="card-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polygon points="5 3 19 12 5 21 5 3"/>
+                  <line x1="19" y1="5" x2="19" y2="19"/>
+                </svg>
+              </div>
+              <h3 class="card-title">Hyper-Drive</h3>
+              <p class="card-tagline">Spatial manipulation & velocity folding.</p>
+              <span class="inspect-btn">Inspect System</span>
+            </div>
+            
+            <div class="card-detail">
+              <div class="detail-divider"></div>
+              <h4>Operational Status</h4>
+              <div class="stat-grid">
+                <div class="stat-item"><h5>WARP COEFF</h5><p>8.2 W</p></div>
+                <div class="stat-item"><h5>STABILITY</h5><p>94.2%</p></div>
+                <div class="stat-item"><h5>DISPLACEMENT</h5><p>1.8 Ly</p></div>
+              </div>
+              <p class="detail-desc">
+                Localized space-time folding mechanics. The Hyper-Drive system adjusts graviton fields surrounding the mainframe, generating high-velocity micro-wormholes for hyper-speed computation and data transport.
+              </p>
+              <p class="detail-desc">
+                Active thermal anomalies have been detected near the secondary field generators. Relativistic time lag corrections are running in safety loop 4 to stabilize particle coherence during folded state transits.
+              </p>
+              <p class="detail-desc">
+                Shield vectors must be monitored closely to prevent spatial tearing. High-gravity nodes within the orbit track are currently marked to protect physical drive matrices.
+              </p>
+              <div class="system-status-pill warning">FLD FIELD FLUCTUATION</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 5: Aether Net -->
+        <div class="carousel-card" data-index="4">
+          <div class="card-glow"></div>
+          <div class="card-glare"></div>
+          <div class="card-inner">
+            <div class="corner-accent top-left"></div>
+            <div class="corner-accent top-right"></div>
+            <div class="corner-accent bottom-left"></div>
+            <div class="corner-accent bottom-right"></div>
+            <span class="indicator-light pulse-slow"></span>
+            
+            <button class="close-btn" aria-label="Close detail panel">&times;</button>
+            
+            <div class="card-face">
+              <div class="card-num">05</div>
+              <div class="card-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="2" width="20" height="8" rx="2" ry="2"/>
+                  <rect x="2" y="14" width="20" height="8" rx="2" ry="2"/>
+                  <line x1="6" y1="6" x2="6.01" y2="6"/>
+                  <line x1="6" y1="18" x2="6.01" y2="18"/>
+                </svg>
+              </div>
+              <h3 class="card-title">Aether Net</h3>
+              <p class="card-tagline">Optical quantum networking & mesh grids.</p>
+              <span class="inspect-btn">Inspect System</span>
+            </div>
+            
+            <div class="card-detail">
+              <div class="detail-divider"></div>
+              <h4>Operational Status</h4>
+              <div class="stat-grid">
+                <div class="stat-item"><h5>NODES ONLINE</h5><p>14,802</p></div>
+                <div class="stat-item"><h5>BANDWIDTH</h5><p>180 Pb/s</p></div>
+                <div class="stat-item"><h5>JITTER</h5><p>&lt; 0.01ns</p></div>
+              </div>
+              <p class="detail-desc">
+                High-capacity mesh optical infrastructure. The Aether Net channels light-based quantum state packet transmissions across the globe without path nodes, avoiding intercept risks while maximizing bandwidth.
+              </p>
+              <p class="detail-desc">
+                By routing data packet pulses through atmospheric refraction paths, it maintains an uninterrupted, latency-free network topology. The mesh actively self-heals when physical relay satellites suffer cosmic radiation interference.
+              </p>
+              <p class="detail-desc">
+                Security layer validation uses distributed ledger synchronization, meaning unauthorized data injections are rejected automatically before entering regional switches.
+              </p>
+              <div class="system-status-pill online">ONLINE & READY</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 6: Chronos Sync -->
+        <div class="carousel-card" data-index="5">
+          <div class="card-glow"></div>
+          <div class="card-glare"></div>
+          <div class="card-inner">
+            <div class="corner-accent top-left"></div>
+            <div class="corner-accent top-right"></div>
+            <div class="corner-accent bottom-left"></div>
+            <div class="corner-accent bottom-right"></div>
+            <span class="indicator-light pulse-fast"></span>
+            
+            <button class="close-btn" aria-label="Close detail panel">&times;</button>
+            
+            <div class="card-face">
+              <div class="card-num">06</div>
+              <div class="card-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"/>
+                  <polyline points="12 6 12 12 16 14"/>
+                </svg>
+              </div>
+              <h3 class="card-title">Chronos Sync</h3>
+              <p class="card-tagline">Temporal dilation simulation & clock alignment.</p>
+              <span class="inspect-btn">Inspect System</span>
+            </div>
+            
+            <div class="card-detail">
+              <div class="detail-divider"></div>
+              <h4>Operational Status</h4>
+              <div class="stat-grid">
+                <div class="stat-item"><h5>DRIFT CORR</h5><p>-10^-18s</p></div>
+                <div class="stat-item"><h5>PULSAR SYNC</h5><p>LOCKED</p></div>
+                <div class="stat-item"><h5>DILATION</h5><p>0.000s</p></div>
+              </div>
+              <p class="detail-desc">
+                Temporal offset stabilizer. It synchronizes atomic-level clocks on all satellites and local arrays, correcting for relativistic time dilation effects caused by speed and planetary gravity gradients.
+              </p>
+              <p class="detail-desc">
+                Using double pulsar beacon checks, Chronos Sync corrects microsecond drift continuously. This holds state alignment intact, preventing encryption mismatch errors on high-velocity hardware arrays.
+              </p>
+              <p class="detail-desc">
+                Additionally, localized time-slice simulations allow predictive task testing, effectively executing loops in simulated futures to confirm runtime safety.
+              </p>
+              <div class="system-status-pill online">ONLINE & READY</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 7: Nova Beam -->
+        <div class="carousel-card" data-index="6">
+          <div class="card-glow"></div>
+          <div class="card-glare"></div>
+          <div class="card-inner">
+            <div class="corner-accent top-left"></div>
+            <div class="corner-accent top-right"></div>
+            <div class="corner-accent bottom-left"></div>
+            <div class="corner-accent bottom-right"></div>
+            <span class="indicator-light pulse-slow"></span>
+            
+            <button class="close-btn" aria-label="Close detail panel">&times;</button>
+            
+            <div class="card-face">
+              <div class="card-num">07</div>
+              <div class="card-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+                </svg>
+              </div>
+              <h3 class="card-title">Nova Beam</h3>
+              <p class="card-tagline">Stellar plasma harvesting & ignition cycles.</p>
+              <span class="inspect-btn">Inspect System</span>
+            </div>
+            
+            <div class="card-detail">
+              <div class="detail-divider"></div>
+              <h4>Operational Status</h4>
+              <div class="stat-grid">
+                <div class="stat-item"><h5>FUSION TEMP</h5><p>150M K</p></div>
+                <div class="stat-item"><h5>OUTPUT</h5><p>2.84 GW</p></div>
+                <div class="stat-item"><h5>PLASMA DENS</h5><p>99.8%</p></div>
+              </div>
+              <p class="detail-desc">
+                High-energy density plasma core loops. Nova Beam controls microfusion ignitions, channeling high-energy yields to recharge global capacitor banks while protecting physical infrastructure.
+              </p>
+              <p class="detail-desc">
+                The magnetic containment fields adapt to high-temperature thermal flows in real time, executing millisecond field shifts to prevent stellar plasma from touching the structural walls of the reactor.
+              </p>
+              <p class="detail-desc">
+                This harvested energy feeds the Aether Net relays, generating power levels that maintain system stability during spatial warping sequences.
+              </p>
+              <div class="system-status-pill online">ONLINE & READY</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 8: Synapse Link -->
+        <div class="carousel-card" data-index="7">
+          <div class="card-glow"></div>
+          <div class="card-glare"></div>
+          <div class="card-inner">
+            <div class="corner-accent top-left"></div>
+            <div class="corner-accent top-right"></div>
+            <div class="corner-accent bottom-left"></div>
+            <div class="corner-accent bottom-right"></div>
+            <span class="indicator-light pulse-fast"></span>
+            
+            <button class="close-btn" aria-label="Close detail panel">&times;</button>
+            
+            <div class="card-face">
+              <div class="card-num">08</div>
+              <div class="card-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                  <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                </svg>
+              </div>
+              <h3 class="card-title">Synapse Link</h3>
+              <p class="card-tagline">Human-machine neural telemetric connections.</p>
+              <span class="inspect-btn">Inspect System</span>
+            </div>
+            
+            <div class="card-detail">
+              <div class="detail-divider"></div>
+              <h4>Operational Status</h4>
+              <div class="stat-grid">
+                <div class="stat-item"><h5>LINK INDEX</h5><p>0.994</p></div>
+                <div class="stat-item"><h5>BANDWIDTH</h5><p>4.2 GB/s</p></div>
+                <div class="stat-item"><h5>USER SYNC</h5><p>97.8%</p></div>
+              </div>
+              <p class="detail-desc">
+                Direct cognitive hardware interfaces. Synapse Link establishes highly focused neural-feedback loops, translating cortical thoughts into programmatic directives with adaptive correction algorithms.
+              </p>
+              <p class="detail-desc">
+                Using cortical telemetric sensors, it achieves high-fidelity mapping of intent, bypassing standard sensory nerves to directly update workspace environments via mental directives.
+              </p>
+              <p class="detail-desc">
+                A localized buffer safeguards mental privacy, scrubbing raw thoughts to isolate only intent parameters for programmatic control interfaces.
+              </p>
+              <div class="system-status-pill online">ONLINE & READY</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Bottom Dashboard UI -->
+    <footer class="system-footer">
+      <div class="footer-control-info">
+        <kbd class="key-indicator">←</kbd> <kbd class="key-indicator">→</kbd> Orbit alignment keys active
+      </div>
+      <div class="footer-copyright">
+        © 2026 QUANTUM ARCH INC. SECURE INTERFACE.
+      </div>
+    </footer>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
